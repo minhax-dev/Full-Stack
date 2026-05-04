@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Squares from 1 to N</title>
+  </head>
+  <body>
+    <h2>Squares from 1 to N</h2>
+
+    <input type="number" id="num" placeholder="Enter a number" />
+    <button onclick="printSquares()">Show Squares</button>
+
+    <p id="result"></p>
+
+    <script>
+      function printSquares() {
+        let n = document.getElementById("num").value;
+        let output = "";
+
+        for (let i = 1; i <= n; i++) {
+          output += i + "² = " + i * i + "<br>";
+        }
+
+        document.getElementById("result").innerHTML = output;
+      }
+    </script>
+  </body>
+</html>

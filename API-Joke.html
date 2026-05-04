@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Joke API Generator</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background: #f2f2f2;
+      }
+
+      .box {
+        width: 400px;
+        margin: 100px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <h2>😂 Joke Generator</h2>
+
+      <p id="joke">Click button to get a joke</p>
+
+      <button onclick="getJoke()">Get Joke</button>
+    </div>
+
+    <script>
+      async function getJoke() {
+        try {
+          let response = await fetch("https://v2.jokeapi.dev/joke/Any");
+          let data = await response.json();
+
+          // JokeAPI gives 2 types: single & twopart
+          if (data.type === "single") {
+            document.getElementById("joke").innerHTML = data.joke;
+          } else {
+            document.getElementById("joke").innerHTML =
+              data.setup + "<br><br>" + data.delivery;
+          }
+        } catch (error) {
+          document.getElementById("joke").innerHTML = "Error fetching joke";
+        }
+      }
+    </script>
+  </body>
+</html>

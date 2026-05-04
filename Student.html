@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Registration</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #f2f2f2;
+      }
+
+      .container {
+        width: 350px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+      }
+
+      .error {
+        color: red;
+        font-size: 14px;
+      }
+
+      .success {
+        color: green;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Student Registration</h2>
+
+      <form id="regForm">
+        Name:<br />
+        <input type="text" id="name" />
+        <span id="nameError" class="error"></span><br />
+
+        Email:<br />
+        <input type="text" id="email" />
+        <span id="emailError" class="error"></span><br />
+
+        Mobile:<br />
+        <input type="text" id="mobile" />
+        <span id="mobileError" class="error"></span><br />
+
+        Password:<br />
+        <input type="password" id="password" />
+        <span id="passwordError" class="error"></span><br /><br />
+
+        <button type="submit">Register</button>
+      </form>
+
+      <br />
+      <div id="successMsg" class="success"></div>
+    </div>
+
+    <script>
+      document
+        .getElementById("regForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          // Clear previous messages
+          document.getElementById("successMsg").innerHTML = "";
+          document
+            .querySelectorAll(".error")
+            .forEach((e) => (e.innerHTML = ""));
+
+          let name = document.getElementById("name").value;
+          let email = document.getElementById("email").value;
+          let mobile = document.getElementById("mobile").value;
+          let password = document.getElementById("password").value;
+
+          let valid = true;
+
+          // Name validation
+          if (!/^[A-Za-z ]+$/.test(name)) {
+            document.getElementById("nameError").innerHTML = "Invalid name";
+            valid = false;
+          }
+
+          // Email validation
+          if (email === "") {
+            document.getElementById("emailError").innerHTML = "Email required";
+            valid = false;
+          }
+
+          // Mobile validation
+          if (!/^[0-9]{10}$/.test(mobile)) {
+            document.getElementById("mobileError").innerHTML =
+              "Enter 10-digit mobile number";
+            valid = false;
+          }
+
+          // Password validation
+          let pwdPattern = /^[A-Z](?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&]).{7,}$/;
+
+          if (!pwdPattern.test(password)) {
+            document.getElementById("passwordError").innerHTML =
+              "Start with uppercase + include lowercase, number & special character";
+            valid = false;
+          }
+
+          // Final success
+          if (valid) {
+            document.getElementById("successMsg").innerHTML =
+              "Registration Successful!";
+          }
+        });
+    </script>
+  </body>
+</html>

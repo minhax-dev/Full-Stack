@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fibonacci Series</title>
+  </head>
+  <body>
+    <h2>Fibonacci Series</h2>
+
+    <input type="number" id="num" placeholder="Enter number of terms" />
+    <button onclick="printFibonacci()">Show Fibonacci</button>
+
+    <p id="result"></p>
+
+    <script>
+      function printFibonacci() {
+        let n = document.getElementById("num").value;
+        let a = 0,
+          b = 1;
+        let output = "";
+
+        for (let i = 1; i <= n; i++) {
+          output += a + "<br>";
+          let next = a + b;
+          a = b;
+          b = next;
+        }
+
+        document.getElementById("result").innerHTML = output;
+      }
+    </script>
+  </body>
+</html>

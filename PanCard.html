@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PAN Validation</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: wheat;
+  }
+
+  .container {
+    width: 350px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  input, textarea {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+  }
+</style>
+
+<script>
+function ValidatePAN() {
+  let form = document.forms["pan"];
+
+  if (form.fname.value == "") {
+    alert("Enter First Name"); form.fname.focus(); return false;
+  }
+  if (form.lname.value == "") {
+    alert("Enter Last Name"); form.lname.focus(); return false;
+  }
+  if (form.mobile.value == "") {
+    alert("Enter Mobile"); form.mobile.focus(); return false;
+  }
+  if (form.add.value == "") {
+    alert("Enter Address"); form.add.focus(); return false;
+  }
+  if (form.email.value == "") {
+    alert("Enter Email"); form.email.focus(); return false;
+  }
+  if (form.textPanNo.value == "") {
+    alert("Enter PAN"); form.textPanNo.focus(); return false;
+  }
+
+  let pattern = /^[A-Za-z]{5}\d{4}[A-Z]{1}$/;
+
+  if (!pattern.test(form.textPanNo.value)) {
+    alert("Invalid PAN");
+    return false;
+  }
+
+  alert("Valid PAN");
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2 align="center">PAN Validation</h2>
+
+  <form name="pan">
+    <input type="text" name="fname" placeholder="First Name">
+    <input type="text" name="lname" placeholder="Last Name">
+    <input type="number" name="mobile" placeholder="Mobile Number">
+    <textarea name="add" placeholder="Address"></textarea>
+    <input type="text" name="email" placeholder="Email">
+    <input type="text" name="textPanNo" placeholder="PAN Number" maxlength="10">
+
+    <button type="button" onclick="ValidatePAN()">Validate</button>
+    <button type="reset">Clear</button>
+  </form>
+</div>
+
+</body>
+</html>
